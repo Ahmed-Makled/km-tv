@@ -39,15 +39,10 @@ create a certificate for the TV.
 
 ## Updates
 
-The TV updater reads a version manifest and release artifacts from this public,
-read-only Supabase Storage bucket:
-
-`https://vbcaiykerynisdgehdho.supabase.co/storage/v1/object/public/kmtv-updates/`
-
-This URL is an update delivery endpoint, not the KM TV website and not a media
-or channel source. It is public so TVs can check for updates without requiring
-a user login. The private repository and service-role credentials are not
-stored there.
+KM TV checks the author's managed public update service for version manifests
+and release artifacts. It is used only for application updates, not as a media
+or channel source. The private repository and service-role credentials are not
+stored in the public catalog repository.
 
 ## Repository
 
