@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://km-tv.pages.dev/">
-    <img src="https://km-tv.pages.dev/images/km-tv-logo-full.png" alt="KM TV" width="420">
+    <img src="assets/logo-full.png" alt="KM TV" width="420">
   </a>
 
   <h1>KM TV</h1>
