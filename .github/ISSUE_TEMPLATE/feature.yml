@@ -1,0 +1,16 @@
+name: اقتراح / Suggestion
+description: ميزة نفسك فيها · A feature you would like
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: اقتراحك / Your idea
+      description: عايز إيه، وهيفيدك إزاي · What you want, and why it helps
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: الجهاز / Device
+      options: [All devices, Samsung TV, LG TV, Android TV, Android phone or tablet, Web browser]

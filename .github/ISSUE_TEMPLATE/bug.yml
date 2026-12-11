@@ -1,0 +1,34 @@
+name: مشكلة / Problem
+description: حاجة مش شغالة صح · Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ الصفحة دي عامة: **ماتكتبش** كلمات سر أو رابط القايمة أو عنوان السيرفر.
+        This page is public: **do not post** passwords, playlist links or server addresses.
+  - type: dropdown
+    id: device
+    attributes:
+      label: الجهاز / Device
+      options: [Samsung TV, LG TV, Android TV, Android phone or tablet, Web browser]
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: كود التقرير / Report code
+      description: "الإعدادات › ابعت تقرير مشكلة · Settings › Send a Problem Report"
+      placeholder: KM-7F3A9C
+  - type: input
+    id: version
+    attributes:
+      label: نسخة التطبيق / App version
+      placeholder: 1.0.176
+  - type: textarea
+    id: what
+    attributes:
+      label: إيه اللي حصل؟ / What happened?
+      description: كنت بتعمل إيه، وإيه اللي ظهرلك · What you did, and what you saw
+    validations:
+      required: true
