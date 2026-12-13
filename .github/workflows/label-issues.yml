@@ -1,0 +1,40 @@
+# Labels a new issue with its device, read from the form's "Device" field, and marks reports that carry a
+# support code. The issue text is anyone's: it is only compared with the fixed list below, never run.
+# This must never add "claude": that label is how the owner lets Claude work on an issue.
+name: Label issues
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+concurrency:
+  group: label-issue-${{ github.event.issue.number }}
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const devices = {
+              "Samsung TV": "samsung-tv",
+              "LG TV": "lg-tv",
+              "Android TV": "android-tv",
+              "Android phone or tablet": "android-mobile",
+              "Web browser": "web",
+              "All devices": "all-devices",
+            };
+            const body = (context.payload.issue.body || "").replace(/\r/g, "");
+            const chosen = /^### الجهاز \/ Device\n+([^\n]+)/m.exec(body)?.[1].trim();
+            const wanted = [];
+            if (Object.hasOwn(devices, chosen)) wanted.push(devices[chosen]);
+            if (/\bKM-[0-9A-F]{6}\b/i.test(body)) wanted.push("has-report-code");
+
+            const managed = [...Object.values(devices), "has-report-code"];
+            const current = context.payload.issue.labels.map((label) => label.name);
+            const issue = { ...context.repo, issue_number: context.payload.issue.number };
+            for (const name of current.filter((name) => managed.includes(name) && !wanted.includes(name))) {
+              await github.rest.issues.removeLabel({ ...issue, name });
+            }
+            const missing = wanted.filter((name) => !current.includes(name));
+            if (missing.length) await github.rest.issues.addLabels({ ...issue, labels: missing });
