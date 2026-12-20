@@ -15,20 +15,43 @@ body:
     validations:
       required: true
   - type: input
-    id: code
+    id: model
     attributes:
-      label: كود التقرير / Report code
-      description: "الإعدادات › ابعت تقرير مشكلة · Settings › Send a Problem Report"
-      placeholder: KM-7F3A9C
+      label: موديل الجهاز أو اسم المتصفح / Device model or browser
+      placeholder: Xiaomi Mi Box 1st Gen, Samsung Q60B, Chrome 140
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
-      label: نسخة التطبيق / App version
-      placeholder: 1.0.176
+      label: رقم نسخة KM TV / KM TV app version
+      description: |
+        اكتب رقم نسخة التطبيق من الإعدادات. لو التطبيق مش بيفتح، اكتب «مش متاح».
+        Check the app settings for the version number. If the app won't open, enter "Unavailable".
+      placeholder: "1.0.272"
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: كود التقرير (اختياري) / Report code (optional)
+      description: |
+        من الإعدادات اختار «ابعت تقرير مشكلة» وانسخ الكود اللي بيظهر عشان نراجع السجلات.
+        In Settings, select “Send a Problem Report” and copy the code shown so we can look up the logs.
+      placeholder: KM-7F3A9C
   - type: textarea
     id: what
     attributes:
       label: إيه اللي حصل؟ / What happened?
-      description: كنت بتعمل إيه، وإيه اللي ظهرلك · What you did, and what you saw
+      description: |
+        اكتب الخطوات والنتيجة وأي رسالة خطأ. لو المشكلة في التشغيل، هل بتحصل مع قناة أو فيديو واحد ولا الكل؟ وهل فيه صوت أو صورة؟
+        Describe the steps, what happened and any error message. For playback issues, does this affect one channel or video, or all of them? Do you get sound or a picture?
     validations:
       required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: لقطة شاشة أو صورة للتليفزيون (اختياري) / Screenshot or TV photo (optional)
+      description: |
+        الصق الصورة هنا أو اسحبها للخانة. البلاغ عام، فغطّي بيانات الاشتراك والروابط وأكواد التفعيل وQR قبل الرفع.
+        Paste or drag an image here. This report is public. Hide account details, links, activation codes and QR codes before uploading.
